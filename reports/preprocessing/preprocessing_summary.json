@@ -1,0 +1,124 @@
+{
+  "config": {
+    "handle_negative_weights": "abs",
+    "include_quote_signal": false
+  },
+  "cleaner": {
+    "handle_negative_weights": "abs",
+    "include_quote_signal": false,
+    "weight_median": 31496.0,
+    "market_index_median": 1.0558,
+    "quote_signal_median": 2.05575,
+    "known_city_coords_count": 64,
+    "known_pickup_cities_count": 64,
+    "known_delivery_cities_count": 64,
+    "equipment_categories": [
+      "Dry Van",
+      "Flatbed",
+      "Reefer"
+    ]
+  },
+  "feature_count": 51,
+  "feature_names": [
+    "distance",
+    "log_distance",
+    "sqrt_distance",
+    "weight",
+    "log_weight",
+    "weight_was_missing",
+    "weight_was_negative",
+    "weight_per_mile",
+    "market_index",
+    "market_index_was_missing",
+    "market_index_x_log_distance",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "delta_lat",
+    "delta_lon",
+    "abs_delta_lat",
+    "abs_delta_lon",
+    "midpoint_lat",
+    "midpoint_lon",
+    "haversine_miles",
+    "distance_minus_haversine",
+    "distance_to_haversine_ratio",
+    "bearing_sin",
+    "bearing_cos",
+    "coords_from_lookup",
+    "pickup_is_unseen",
+    "delivery_is_unseen",
+    "pickup_train_freq",
+    "delivery_train_freq",
+    "year",
+    "month",
+    "day",
+    "day_of_week",
+    "day_of_year",
+    "week_of_year",
+    "is_weekend",
+    "month_sin",
+    "month_cos",
+    "dow_sin",
+    "dow_cos",
+    "doy_sin",
+    "doy_cos",
+    "equip_Dry_Van",
+    "equip_Flatbed",
+    "equip_Reefer",
+    "equip_Flatbed_x_distance",
+    "equip_Flatbed_x_log_weight",
+    "equip_Reefer_x_distance",
+    "equip_Reefer_x_log_weight"
+  ],
+  "shapes": {
+    "X_train": [
+      48000,
+      51
+    ],
+    "y_train": [
+      48000
+    ],
+    "X_val": [
+      12000,
+      51
+    ],
+    "X_dec": [
+      31,
+      51
+    ],
+    "X_train_with_quote_signal": [
+      48000,
+      53
+    ],
+    "X_val_with_quote_signal": [
+      12000,
+      53
+    ],
+    "X_dec_with_quote_signal": [
+      31,
+      53
+    ]
+  },
+  "checks": {
+    "columns_match_train_val_dec": true,
+    "target_in_features": false,
+    "load_id_in_features": false,
+    "any_nan": false,
+    "any_inf": false,
+    "val_ids_exact_match": true,
+    "dec_ids_present": false,
+    "val_unseen_pickup_rows": 725,
+    "val_unseen_delivery_rows": 722,
+    "val_coords_from_lookup_rows": 0,
+    "dec_coords_from_lookup_rows": 31,
+    "train_negative_weight_flagged": 292,
+    "val_negative_weight_flagged": 145,
+    "dec_negative_weight_flagged": 0,
+    "train_missing_market_index_flagged": 374,
+    "val_missing_market_index_flagged": 249,
+    "dec_missing_market_index_flagged": 31
+  },
+  "optional_quote_signal_feature_count": 53
+}

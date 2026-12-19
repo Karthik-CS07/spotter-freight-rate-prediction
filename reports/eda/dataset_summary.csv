@@ -1,0 +1,5 @@
+dataset,rows,columns,column_names,numerical_columns,categorical_columns,date_columns,duplicate_rows_exact,duplicate_load_ids,total_missing_cells,total_missing_pct
+train_test,48000,14,"load_id, pickup, delivery, pickup_lat, pickup_lon, delivery_lat, delivery_lon, distance, equipment, weight, date, market_index, quote_signal, posted_rate","pickup_lat, pickup_lon, delivery_lat, delivery_lon, distance, weight, market_index, quote_signal, posted_rate","load_id, pickup, delivery, equipment",date,0,0.0,674,0.1003
+validation,12000,13,"load_id, pickup, delivery, pickup_lat, pickup_lon, delivery_lat, delivery_lon, distance, equipment, weight, date, market_index, quote_signal","pickup_lat, pickup_lon, delivery_lat, delivery_lon, distance, weight, market_index, quote_signal","load_id, pickup, delivery, equipment",date,0,0.0,414,0.2654
+validation_predictions_template,12000,2,"load_id, predicted_rate",predicted_rate,load_id,,0,0.0,12000,50.0
+december_chart_inputs,31,7,"pickup, delivery, distance, equipment, weight, date, predicted_rate","distance, weight, predicted_rate","pickup, delivery, equipment",date,0,,31,14.2857

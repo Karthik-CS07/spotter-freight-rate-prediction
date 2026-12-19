@@ -1,0 +1,41 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files & logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+
+# Environment variables & secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Generated artifacts & scorer outputs
+scorer_results/*
+!scorer_results/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.png
+!docs/freight-rate-ml-assessment-1.png

@@ -1,0 +1,223 @@
+{
+  "target_stats": {
+    "mean": 2373.98,
+    "median": 2030.76,
+    "std": 1486.49,
+    "min": 57.22,
+    "q25": 1251.55,
+    "q75": 3330.75,
+    "p95": 4953.77,
+    "p99": 5972.83,
+    "max": 25533.0,
+    "skewness": 1.9024,
+    "iqr_lower_fence": -1867.24,
+    "iqr_upper_fence": 6449.54,
+    "upper_outlier_count": 260,
+    "lower_outlier_count": 0,
+    "upper_outlier_mean_distance": 2080.4,
+    "upper_outlier_mean_rpm": 5.905,
+    "overall_mean_rpm": 2.215,
+    "overall_median_rpm": 2.145,
+    "overall_min_rpm": 0.334,
+    "overall_max_rpm": 14.125
+  },
+  "distance_vs_haversine": {
+    "ratio_min": 1.058,
+    "ratio_median": 1.182,
+    "ratio_max": 9.635,
+    "haversine_corr_with_distance": 0.9995
+  },
+  "duplicates": {
+    "train_exact_no_id_with_target": 0,
+    "train_feature_only_no_id": 0,
+    "val_feature_only_no_id": 0
+  },
+  "template_alignment": {
+    "ids_match": true,
+    "order_match": true
+  },
+  "consistency": {
+    "pickup_cities_with_multiple_coords": 0,
+    "delivery_cities_with_multiple_coords": 0,
+    "same_city_train": 0,
+    "same_city_val": 0
+  },
+  "date_ranges": {
+    "train_min": "2025-01-01",
+    "train_max": "2025-10-31",
+    "train_unique_dates": 304,
+    "val_min": "2025-11-01",
+    "val_max": "2025-12-31",
+    "val_unique_dates": 61,
+    "dec_min": "2025-12-01",
+    "dec_max": "2025-12-31",
+    "dec_unique_dates": 31
+  },
+  "unseen_categories": {
+    "validation": {
+      "pickup": [
+        "Allentown",
+        "Charlotte",
+        "Chicago",
+        "Jackson",
+        "Knoxville",
+        "Laredo",
+        "Norfolk",
+        "San Diego"
+      ],
+      "delivery": [
+        "Allentown",
+        "Charlotte",
+        "Chicago",
+        "Jackson",
+        "Knoxville",
+        "Laredo",
+        "Norfolk",
+        "San Diego"
+      ],
+      "equipment": []
+    },
+    "december": {
+      "pickup": [],
+      "delivery": [],
+      "equipment": []
+    }
+  },
+  "december_context": {
+    "exact_lane_all_equip_count": 32,
+    "exact_lane_dry_van_count": 21,
+    "exact_lane_dry_van_mean_dist": 363.75,
+    "exact_lane_dry_van_mean_rate": 823.31,
+    "distance_in_train_range": true,
+    "weight_in_train_range": true,
+    "date_outside_train_range": true
+  },
+  "leakage_checks": {
+    "corr_quote_signal_vs_posted_rate": -0.0399,
+    "corr_quote_signal_vs_rpm": 0.0493,
+    "corr_quote_signal_x_dist_vs_posted_rate": 0.8987,
+    "corr_market_index_vs_posted_rate": 0.0342,
+    "corr_market_index_vs_rpm": 0.0835,
+    "val_market_index_mean": 0.92691,
+    "train_market_index_mean": 1.08339,
+    "val_quote_signal_mean": 2.05133,
+    "train_quote_signal_mean": 2.06247
+  },
+  "equipment_stats": {
+    "Dry Van": {
+      "count": 27202,
+      "mean_rate": 2271.549,
+      "median_rate": 1953.035,
+      "mean_dist": 1137.279,
+      "mean_rpm": 2.115
+    },
+    "Flatbed": {
+      "count": 8753,
+      "mean_rate": 2445.087,
+      "median_rate": 2076.81,
+      "mean_dist": 1132.515,
+      "mean_rpm": 2.295
+    },
+    "Reefer": {
+      "count": 12045,
+      "mean_rate": 2553.637,
+      "median_rate": 2196.67,
+      "mean_dist": 1135.074,
+      "mean_rpm": 2.383
+    }
+  },
+  "train_monthly_stats": {
+    "2025-01": {
+      "count": 4918,
+      "mean_rate": 2255.967,
+      "median_rate": 1915.2,
+      "mean_rpm": 2.1002,
+      "mean_market_index": 0.9267,
+      "mean_quote_signal": 2.0684
+    },
+    "2025-02": {
+      "count": 4337,
+      "mean_rate": 2273.8048,
+      "median_rate": 1994.25,
+      "mean_rpm": 2.1229,
+      "mean_market_index": 0.996,
+      "mean_quote_signal": 2.0971
+    },
+    "2025-03": {
+      "count": 5036,
+      "mean_rate": 2372.2681,
+      "median_rate": 2022.92,
+      "mean_rpm": 2.2061,
+      "mean_market_index": 1.0729,
+      "mean_quote_signal": 2.1795
+    },
+    "2025-04": {
+      "count": 4819,
+      "mean_rate": 2372.1623,
+      "median_rate": 2044.24,
+      "mean_rpm": 2.2103,
+      "mean_market_index": 1.2076,
+      "mean_quote_signal": 1.9634
+    },
+    "2025-05": {
+      "count": 4913,
+      "mean_rate": 2421.7763,
+      "median_rate": 2065.51,
+      "mean_rpm": 2.2601,
+      "mean_market_index": 1.3015,
+      "mean_quote_signal": 1.9128
+    },
+    "2025-06": {
+      "count": 4783,
+      "mean_rate": 2497.0301,
+      "median_rate": 2120.22,
+      "mean_rpm": 2.3325,
+      "mean_market_index": 1.2803,
+      "mean_quote_signal": 2.296
+    },
+    "2025-07": {
+      "count": 4912,
+      "mean_rate": 2415.162,
+      "median_rate": 2059.145,
+      "mean_rpm": 2.256,
+      "mean_market_index": 1.2009,
+      "mean_quote_signal": 1.923
+    },
+    "2025-08": {
+      "count": 4759,
+      "mean_rate": 2338.4077,
+      "median_rate": 2015.73,
+      "mean_rpm": 2.1886,
+      "mean_market_index": 0.9815,
+      "mean_quote_signal": 2.0522
+    },
+    "2025-09": {
+      "count": 4670,
+      "mean_rate": 2406.374,
+      "median_rate": 2057.13,
+      "mean_rpm": 2.2297,
+      "mean_market_index": 0.893,
+      "mean_quote_signal": 2.1998
+    },
+    "2025-10": {
+      "count": 4853,
+      "mean_rate": 2379.0514,
+      "median_rate": 2035.9,
+      "mean_rpm": 2.2398,
+      "mean_market_index": 0.9575,
+      "mean_quote_signal": 1.9428
+    }
+  },
+  "val_monthly_stats": {
+    "2025-11": {
+      "count": 5836,
+      "mean_market_index": 0.9187,
+      "mean_quote_signal": 2.0553
+    },
+    "2025-12": {
+      "count": 6164,
+      "mean_market_index": 0.9347,
+      "mean_quote_signal": 2.0476
+    }
+  }
+}
