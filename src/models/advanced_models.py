@@ -34,18 +34,33 @@ class ModelSpec:
     params: dict[str, Any]
 
 
+MIN_POSITIVE_RATE = 0.01  # $0.01 lower bound strictly for final prediction safety
+MAX_LOG1P_EXP_INPUT = 20.0  # float overflow guard only (expm1(20) ~ $485M)
+
+
+def _validate_positive_distance(distance: pd.Series | np.ndarray) -> np.ndarray:
+    d_arr = np.asarray(distance, dtype=float)
+    if not np.isfinite(d_arr).all() or (d_arr <= 0).any():
+        raise ValueError("Shipment distance must be finite and strictly positive (> 0).")
+    return d_arr
+
+
 def transform_target(
     y: pd.Series | np.ndarray,
     distance: pd.Series | np.ndarray,
     mode: str,
 ) -> np.ndarray:
     y_arr = np.asarray(y, dtype=float)
-    d_arr = np.maximum(np.asarray(distance, dtype=float), 1.0)
+    if not np.isfinite(y_arr).all():
+        raise ValueError("Target values must be finite.")
     if mode == "raw":
         return y_arr
     if mode == "log1p":
-        return np.log1p(np.maximum(y_arr, 0.0))
+        if (y_arr < 0).any():
+            raise ValueError("log1p target transform requires non-negative target values.")
+        return np.log1p(y_arr)
     if mode == "rate_per_mile":
+        d_arr = _validate_positive_distance(distance)
         return y_arr / d_arr
     raise ValueError(f"Unsupported target_mode: {mode}")
 
@@ -55,17 +70,37 @@ def inverse_transform_target(
     distance: pd.Series | np.ndarray,
     mode: str,
 ) -> np.ndarray:
+    """Invert target transformation mathematically without silently altering valid values."""
     p_arr = np.asarray(pred, dtype=float)
-    d_arr = np.maximum(np.asarray(distance, dtype=float), 1.0)
+    if not np.isfinite(p_arr).all():
+        raise ValueError("Raw model predictions contain non-finite values.")
     if mode == "raw":
-        out = p_arr
-    elif mode == "log1p":
-        out = np.expm1(np.clip(p_arr, -10.0, 12.0))
-    elif mode == "rate_per_mile":
-        out = p_arr * d_arr
-    else:
-        raise ValueError(f"Unsupported target_mode: {mode}")
-    return np.maximum(out, 0.0)
+        return p_arr
+    if mode == "log1p":
+        if (p_arr > MAX_LOG1P_EXP_INPUT).any():
+            raise ValueError(
+                f"Predicted log1p value exceeds overflow guard ({MAX_LOG1P_EXP_INPUT})."
+            )
+        return np.expm1(p_arr)
+    if mode == "rate_per_mile":
+        d_arr = _validate_positive_distance(distance)
+        return p_arr * d_arr
+    raise ValueError(f"Unsupported target_mode: {mode}")
+
+
+def ensure_positive_finite(
+    predictions: np.ndarray,
+    min_rate: float = MIN_POSITIVE_RATE,
+) -> np.ndarray:
+    """Explicit final prediction-safety step enforcing finite, strictly positive dollar rates.
+
+    Required because score.py rejects non-positive or non-finite predicted_rate values.
+    Applied only to model predictions, never to training targets.
+    """
+    p_arr = np.asarray(predictions, dtype=float)
+    if not np.isfinite(p_arr).all():
+        raise ValueError("Predictions contain NaN or Inf values.")
+    return np.maximum(p_arr, float(min_rate))
 
 
 def get_phase5_model_specs(random_state: int = DEFAULT_RANDOM_STATE) -> list[ModelSpec]:
