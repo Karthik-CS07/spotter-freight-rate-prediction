@@ -1,0 +1,445 @@
+{
+  "best_model": "blend_50_gbr_hgb",
+  "by_rate_band": [
+    {
+      "group": "<$1,000",
+      "count": 805,
+      "mae": 76.76,
+      "rmse": 361.24,
+      "mean_error": 65.68,
+      "mape_pct": 15.59,
+      "pct_underpredicted": 45.71
+    },
+    {
+      "group": "$1,000-$2,000",
+      "count": 1571,
+      "mae": 38.92,
+      "rmse": 164.26,
+      "mean_error": 14.19,
+      "mape_pct": 2.62,
+      "pct_underpredicted": 46.28
+    },
+    {
+      "group": "$2,000-$4,000",
+      "count": 1727,
+      "mae": 61.03,
+      "rmse": 129.01,
+      "mean_error": 9.99,
+      "mape_pct": 2.15,
+      "pct_underpredicted": 44.41
+    },
+    {
+      "group": "$4,000-$6,500",
+      "count": 723,
+      "mae": 144.72,
+      "rmse": 453.79,
+      "mean_error": -14.25,
+      "mape_pct": 2.96,
+      "pct_underpredicted": 40.39
+    },
+    {
+      "group": ">$6,500",
+      "count": 27,
+      "mae": 6826.13,
+      "rmse": 7941.94,
+      "mean_error": -6804.44,
+      "mape_pct": 58.11,
+      "pct_underpredicted": 88.89
+    }
+  ],
+  "by_equipment": [
+    {
+      "group": "Dry Van",
+      "count": 2745,
+      "mae": 92.17,
+      "rmse": 619.93,
+      "mean_error": -48.56,
+      "mape_pct": 4.27,
+      "pct_underpredicted": 62.15
+    },
+    {
+      "group": "Flatbed",
+      "count": 918,
+      "mae": 130.56,
+      "rmse": 635.23,
+      "mean_error": 47.51,
+      "mape_pct": 6.07,
+      "pct_underpredicted": 9.37
+    },
+    {
+      "group": "Reefer",
+      "count": 1190,
+      "mae": 121.37,
+      "rmse": 711.67,
+      "mean_error": -10.03,
+      "mape_pct": 5.72,
+      "pct_underpredicted": 32.44
+    }
+  ],
+  "by_distance_band": [
+    {
+      "group": "0-300 mi",
+      "count": 403,
+      "mae": 26.31,
+      "rmse": 129.52,
+      "mean_error": 0.68,
+      "mape_pct": 7.1,
+      "pct_underpredicted": 49.63
+    },
+    {
+      "group": "300-700 mi",
+      "count": 1299,
+      "mae": 61.17,
+      "rmse": 337.21,
+      "mean_error": -18.06,
+      "mape_pct": 5.2,
+      "pct_underpredicted": 47.88
+    },
+    {
+      "group": "700-1,200 mi",
+      "count": 1341,
+      "mae": 89.26,
+      "rmse": 534.47,
+      "mean_error": -19.86,
+      "mape_pct": 4.37,
+      "pct_underpredicted": 43.85
+    },
+    {
+      "group": "1,200-2,000 mi",
+      "count": 1041,
+      "mae": 139.62,
+      "rmse": 788.84,
+      "mean_error": -27.65,
+      "mape_pct": 4.57,
+      "pct_underpredicted": 43.8
+    },
+    {
+      "group": ">2,000 mi",
+      "count": 769,
+      "mae": 210.9,
+      "rmse": 1046.86,
+      "mean_error": -29.93,
+      "mape_pct": 5.03,
+      "pct_underpredicted": 40.57
+    }
+  ],
+  "by_weight_band": [
+    {
+      "group": "<20k lb",
+      "count": 386,
+      "mae": 133.06,
+      "rmse": 677.44,
+      "mean_error": -20.44,
+      "mape_pct": 6.49,
+      "pct_underpredicted": 39.9
+    },
+    {
+      "group": "20k-30k lb",
+      "count": 1648,
+      "mae": 97.19,
+      "rmse": 568.86,
+      "mean_error": -6.9,
+      "mape_pct": 5.14,
+      "pct_underpredicted": 41.93
+    },
+    {
+      "group": "30k-40k lb",
+      "count": 2021,
+      "mae": 110.41,
+      "rmse": 714.82,
+      "mean_error": -32.69,
+      "mape_pct": 4.54,
+      "pct_underpredicted": 47.6
+    },
+    {
+      "group": ">=40k lb",
+      "count": 733,
+      "mae": 105.81,
+      "rmse": 621.3,
+      "mean_error": -25.44,
+      "mape_pct": 4.61,
+      "pct_underpredicted": 47.48
+    },
+    {
+      "group": "Originally Negative",
+      "count": 33,
+      "mae": 78.34,
+      "rmse": 224.02,
+      "mean_error": 49.97,
+      "mape_pct": 13.98,
+      "pct_underpredicted": 36.36
+    },
+    {
+      "group": "Missing",
+      "count": 32,
+      "mae": 77.19,
+      "rmse": 104.6,
+      "mean_error": 22.51,
+      "mape_pct": 3.26,
+      "pct_underpredicted": 34.38
+    }
+  ],
+  "by_city_status": [
+    {
+      "group": "Both Cities Known",
+      "count": 4853,
+      "mae": 106.59,
+      "rmse": 646.45,
+      "mean_error": -20.94,
+      "mape_pct": 4.97,
+      "pct_underpredicted": 44.88
+    }
+  ],
+  "high_rate_summary": {
+    "count": 27,
+    "share_of_holdout_pct": 0.556,
+    "mae": 6826.13,
+    "rmse": 7941.94,
+    "mean_error": -6804.44,
+    "pct_underpredicted": 88.89,
+    "non_high_mae": 69.0,
+    "non_high_rmse": 259.53
+  },
+  "top_20_errors": [
+    {
+      "load_id": "TR-043540",
+      "date": "2025-10-03",
+      "pickup": "Milwaukee",
+      "delivery": "Bakersfield",
+      "equipment": "Dry Van",
+      "distance": 1893.0,
+      "y_true": 17514.11,
+      "y_pred": 3626.1,
+      "error": -13888.01,
+      "abs_error": 13888.01
+    },
+    {
+      "load_id": "TR-046214",
+      "date": "2025-10-20",
+      "pickup": "Columbia",
+      "delivery": "Tucson",
+      "equipment": "Flatbed",
+      "distance": 2023.4,
+      "y_true": 17893.17,
+      "y_pred": 4340.82,
+      "error": -13552.35,
+      "abs_error": 13552.35
+    },
+    {
+      "load_id": "TR-047299",
+      "date": "2025-10-27",
+      "pickup": "Boston",
+      "delivery": "Bakersfield",
+      "equipment": "Reefer",
+      "distance": 2979.1,
+      "y_true": 19110.3,
+      "y_pred": 6131.25,
+      "error": -12979.05,
+      "abs_error": 12979.05
+    },
+    {
+      "load_id": "TR-046517",
+      "date": "2025-10-22",
+      "pickup": "Toledo",
+      "delivery": "Albuquerque",
+      "equipment": "Reefer",
+      "distance": 1684.3,
+      "y_true": 14784.38,
+      "y_pred": 3676.66,
+      "error": -11107.72,
+      "abs_error": 11107.72
+    },
+    {
+      "load_id": "TR-047537",
+      "date": "2025-10-29",
+      "pickup": "Los Angeles",
+      "delivery": "Richmond",
+      "equipment": "Dry Van",
+      "distance": 2782.4,
+      "y_true": 15003.55,
+      "y_pred": 4914.2,
+      "error": -10089.35,
+      "abs_error": 10089.35
+    },
+    {
+      "load_id": "TR-046367",
+      "date": "2025-10-21",
+      "pickup": "Bakersfield",
+      "delivery": "Columbia",
+      "equipment": "Dry Van",
+      "distance": 2251.9,
+      "y_true": 14403.14,
+      "y_pred": 4356.6,
+      "error": -10046.54,
+      "abs_error": 10046.54
+    },
+    {
+      "load_id": "TR-044268",
+      "date": "2025-10-08",
+      "pickup": "Albany",
+      "delivery": "Albuquerque",
+      "equipment": "Dry Van",
+      "distance": 2492.6,
+      "y_true": 14425.42,
+      "y_pred": 4411.3,
+      "error": -10014.12,
+      "abs_error": 10014.12
+    },
+    {
+      "load_id": "TR-043385",
+      "date": "2025-10-02",
+      "pickup": "Lexington",
+      "delivery": "Lubbock",
+      "equipment": "Dry Van",
+      "distance": 1187.0,
+      "y_true": 11696.44,
+      "y_pred": 2378.88,
+      "error": -9317.56,
+      "abs_error": 9317.56
+    },
+    {
+      "load_id": "TR-043303",
+      "date": "2025-10-01",
+      "pickup": "Atlanta",
+      "delivery": "Phoenix",
+      "equipment": "Reefer",
+      "distance": 2083.1,
+      "y_true": 13894.55,
+      "y_pred": 4670.23,
+      "error": -9224.32,
+      "abs_error": 9224.32
+    },
+    {
+      "load_id": "TR-047587",
+      "date": "2025-10-29",
+      "pickup": "Corpus Christi",
+      "delivery": "Las Vegas",
+      "equipment": "Flatbed",
+      "distance": 1383.3,
+      "y_true": 11596.28,
+      "y_pred": 2974.2,
+      "error": -8622.08,
+      "abs_error": 8622.08
+    },
+    {
+      "load_id": "TR-044345",
+      "date": "2025-10-08",
+      "pickup": "Lexington",
+      "delivery": "Albany",
+      "equipment": "Dry Van",
+      "distance": 1040.0,
+      "y_true": 10566.25,
+      "y_pred": 2092.45,
+      "error": -8473.8,
+      "abs_error": 8473.8
+    },
+    {
+      "load_id": "TR-043887",
+      "date": "2025-10-05",
+      "pickup": "Shreveport",
+      "delivery": "Baltimore",
+      "equipment": "Reefer",
+      "distance": 1348.4,
+      "y_true": 11052.72,
+      "y_pred": 3002.74,
+      "error": -8049.98,
+      "abs_error": 8049.98
+    },
+    {
+      "load_id": "TR-045820",
+      "date": "2025-10-18",
+      "pickup": "Atlanta",
+      "delivery": "Baltimore",
+      "equipment": "Dry Van",
+      "distance": 940.4,
+      "y_true": 9522.01,
+      "y_pred": 1901.97,
+      "error": -7620.04,
+      "abs_error": 7620.04
+    },
+    {
+      "load_id": "TR-043643",
+      "date": "2025-10-04",
+      "pickup": "Milwaukee",
+      "delivery": "Baltimore",
+      "equipment": "Dry Van",
+      "distance": 985.2,
+      "y_true": 8236.26,
+      "y_pred": 1897.62,
+      "error": -6338.64,
+      "abs_error": 6338.64
+    },
+    {
+      "load_id": "TR-046668",
+      "date": "2025-10-23",
+      "pickup": "Albuquerque",
+      "delivery": "Lexington",
+      "equipment": "Dry Van",
+      "distance": 1643.6,
+      "y_true": 9305.14,
+      "y_pred": 3100.45,
+      "error": -6204.69,
+      "abs_error": 6204.69
+    },
+    {
+      "load_id": "TR-045286",
+      "date": "2025-10-14",
+      "pickup": "Providence",
+      "delivery": "Baton Rouge",
+      "equipment": "Dry Van",
+      "distance": 1590.7,
+      "y_true": 9208.2,
+      "y_pred": 3146.15,
+      "error": -6062.05,
+      "abs_error": 6062.05
+    },
+    {
+      "load_id": "TR-047821",
+      "date": "2025-10-30",
+      "pickup": "Los Angeles",
+      "delivery": "Little Rock",
+      "equipment": "Reefer",
+      "distance": 1722.4,
+      "y_true": 9939.89,
+      "y_pred": 3956.69,
+      "error": -5983.2,
+      "abs_error": 5983.2
+    },
+    {
+      "load_id": "TR-044162",
+      "date": "2025-10-07",
+      "pickup": "Baton Rouge",
+      "delivery": "Detroit",
+      "equipment": "Flatbed",
+      "distance": 1189.2,
+      "y_true": 8425.34,
+      "y_pred": 2664.43,
+      "error": -5760.91,
+      "abs_error": 5760.91
+    },
+    {
+      "load_id": "TR-047662",
+      "date": "2025-10-30",
+      "pickup": "Phoenix",
+      "delivery": "Oklahoma City",
+      "equipment": "Dry Van",
+      "distance": 1261.3,
+      "y_true": 8276.0,
+      "y_pred": 2636.53,
+      "error": -5639.47,
+      "abs_error": 5639.47
+    },
+    {
+      "load_id": "TR-045174",
+      "date": "2025-10-13",
+      "pickup": "Corpus Christi",
+      "delivery": "Atlanta",
+      "equipment": "Dry Van",
+      "distance": 832.1,
+      "y_true": 7004.3,
+      "y_pred": 1853.51,
+      "error": -5150.79,
+      "abs_error": 5150.79
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "random_state": 42,
+  "split": {
+    "train_start": "2025-01-01",
+    "train_end": "2025-09-30",
+    "train_rows": 43147,
+    "holdout_start": "2025-10-01",
+    "holdout_end": "2025-10-31",
+    "holdout_rows": 4853
+  },
+  "preprocessing": {
+    "config": {
+      "handle_negative_weights": "abs",
+      "include_quote_signal": false
+    },
+    "cleaner": {
+      "handle_negative_weights": "abs",
+      "include_quote_signal": false,
+      "weight_median": 31495.0,
+      "market_index_median": 1.08317,
+      "quote_signal_median": 2.06352,
+      "known_city_coords_count": 64,
+      "known_pickup_cities_count": 64,
+      "known_delivery_cities_count": 64,
+      "equipment_categories": [
+        "Dry Van",
+        "Flatbed",
+        "Reefer"
+      ]
+    },
+    "feature_count": 51,
+    "feature_names": [
+      "distance",
+      "log_distance",
+      "sqrt_distance",
+      "weight",
+      "log_weight",
+      "weight_was_missing",
+      "weight_was_negative",
+      "weight_per_mile",
+      "market_index",
+      "market_index_was_missing",
+      "market_index_x_log_distance",
+      "pickup_lat",
+      "pickup_lon",
+      "delivery_lat",
+      "delivery_lon",
+      "delta_lat",
+      "delta_lon",
+      "abs_delta_lat",
+      "abs_delta_lon",
+      "midpoint_lat",
+      "midpoint_lon",
+      "haversine_miles",
+      "distance_minus_haversine",
+      "distance_to_haversine_ratio",
+      "bearing_sin",
+      "bearing_cos",
+      "coords_from_lookup",
+      "pickup_is_unseen",
+      "delivery_is_unseen",
+      "pickup_train_freq",
+      "delivery_train_freq",
+      "year",
+      "month",
+      "day",
+      "day_of_week",
+      "day_of_year",
+      "week_of_year",
+      "is_weekend",
+      "month_sin",
+      "month_cos",
+      "dow_sin",
+      "dow_cos",
+      "doy_sin",
+      "doy_cos",
+      "equip_Dry_Van",
+      "equip_Flatbed",
+      "equip_Reefer",
+      "equip_Flatbed_x_distance",
+      "equip_Flatbed_x_log_weight",
+      "equip_Reefer_x_distance",
+      "equip_Reefer_x_log_weight"
+    ]
+  },
+  "phase5_cv_reference": {
+    "gbr_huber_rpm": {
+      "mae_mean": 116.1337,
+      "mae_std": 23.1772,
+      "rmse_mean": 642.3642,
+      "r2_mean": 0.8232
+    },
+    "blend_50_gbr_hgb": {
+      "mae_mean": 117.2268,
+      "mae_std": 25.1712,
+      "rmse_mean": 642.4568,
+      "r2_mean": 0.8232
+    },
+    "hgb_l1_rpm": {
+      "mae_mean": 119.074,
+      "mae_std": 27.0452,
+      "rmse_mean": 642.7354,
+      "r2_mean": 0.823
+    },
+    "extra_trees_default": {
+      "mae_mean": 160.553,
+      "mae_std": 29.7517,
+      "rmse_mean": 657.4932,
+      "r2_mean": 0.8146
+    }
+  },
+  "holdout_metrics": [
+    {
+      "model": "blend_50_gbr_hgb",
+      "fit_predict_sec": 152.91,
+      "mae": 106.58919994134995,
+      "rmse": 646.4527466537088,
+      "r2": 0.8211410974835649,
+      "mean_error": -20.937457852037976,
+      "median_abs_error": 30.08780858716318,
+      "p90_abs_error": 114.77132975105994,
+      "p95_abs_error": 172.4832343614683,
+      "pct_within_10": 98.35153513290747,
+      "pct_within_20": 98.35153513290747,
+      "pct_within_30": 98.35153513290747
+    },
+    {
+      "model": "gbr_huber_rpm",
+      "fit_predict_sec": 146.08,
+      "mae": 106.95230329440804,
+      "rmse": 647.495758701381,
+      "r2": 0.8205634760371434,
+      "mean_error": -29.26670139492125,
+      "median_abs_error": 30.306225932236885,
+      "p90_abs_error": 114.31363227511054,
+      "p95_abs_error": 171.3691743770955,
+      "pct_within_10": 98.35153513290747,
+      "pct_within_20": 98.35153513290747,
+      "pct_within_30": 98.35153513290747
+    },
+    {
+      "model": "hgb_l1_rpm",
+      "fit_predict_sec": 6.83,
+      "mae": 109.37240386805128,
+      "rmse": 645.9077283874323,
+      "r2": 0.8214425588870369,
+      "mean_error": -12.6082143091547,
+      "median_abs_error": 31.80469378624275,
+      "p90_abs_error": 125.11881891870436,
+      "p95_abs_error": 186.72077308005353,
+      "pct_within_10": 98.31032351123017,
+      "pct_within_20": 98.35153513290747,
+      "pct_within_30": 98.35153513290747
+    },
+    {
+      "model": "extra_trees_default",
+      "fit_predict_sec": 30.62,
+      "mae": 128.5335562205145,
+      "rmse": 653.9618096995515,
+      "r2": 0.8169617876926628,
+      "mean_error": -31.5277552200364,
+      "median_abs_error": 43.843396526417564,
+      "p90_abs_error": 169.2976021640846,
+      "p95_abs_error": 244.22695410714294,
+      "pct_within_10": 95.50793323717288,
+      "pct_within_20": 97.960024726973,
+      "pct_within_30": 98.24850607871419
+    }
+  ],
+  "best_october_model": "blend_50_gbr_hgb"
+}
