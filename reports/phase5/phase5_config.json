@@ -1,0 +1,237 @@
+{
+  "random_state": 42,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "phase4_benchmark": {
+    "extra_trees": {
+      "mae_mean": 160.553,
+      "rmse_mean": 657.4932,
+      "r2_mean": 0.8146
+    },
+    "ridge": {
+      "mae_mean": 168.4549,
+      "rmse_mean": 652.4118,
+      "r2_mean": 0.8176
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "name": "fold_1_jun",
+      "train_start": "2025-01-01",
+      "train_end": "2025-05-31",
+      "val_start": "2025-06-01",
+      "val_end": "2025-06-30",
+      "train_rows": 24023,
+      "val_rows": 4783
+    },
+    {
+      "fold": 2,
+      "name": "fold_2_jul",
+      "train_start": "2025-01-01",
+      "train_end": "2025-06-30",
+      "val_start": "2025-07-01",
+      "val_end": "2025-07-31",
+      "train_rows": 28806,
+      "val_rows": 4912
+    },
+    {
+      "fold": 3,
+      "name": "fold_3_aug",
+      "train_start": "2025-01-01",
+      "train_end": "2025-07-31",
+      "val_start": "2025-08-01",
+      "val_end": "2025-08-31",
+      "train_rows": 33718,
+      "val_rows": 4759
+    },
+    {
+      "fold": 4,
+      "name": "fold_4_sep",
+      "train_start": "2025-01-01",
+      "train_end": "2025-08-31",
+      "val_start": "2025-09-01",
+      "val_end": "2025-09-30",
+      "train_rows": 38477,
+      "val_rows": 4670
+    }
+  ],
+  "models": [
+    {
+      "name": "ridge_raw",
+      "family": "ridge",
+      "target_mode": "raw",
+      "description": "Phase 4 comparison: Ridge on raw posted_rate",
+      "params": {
+        "alpha": 10.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "ridge_rpm",
+      "family": "ridge",
+      "target_mode": "rate_per_mile",
+      "description": "Ridge on posted_rate / distance",
+      "params": {
+        "alpha": 10.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "huber_raw",
+      "family": "huber",
+      "target_mode": "raw",
+      "description": "Robust HuberRegressor on raw posted_rate",
+      "params": {
+        "epsilon": 1.35,
+        "alpha": 1.0,
+        "max_iter": 500
+      }
+    },
+    {
+      "name": "huber_rpm",
+      "family": "huber",
+      "target_mode": "rate_per_mile",
+      "description": "Robust HuberRegressor on posted_rate / distance",
+      "params": {
+        "epsilon": 1.35,
+        "alpha": 1.0,
+        "max_iter": 500
+      }
+    },
+    {
+      "name": "hgb_l2_raw",
+      "family": "hgb",
+      "target_mode": "raw",
+      "description": "HistGradientBoostingRegressor (squared_error) on raw posted_rate",
+      "params": {
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "hgb_l2_log1p",
+      "family": "hgb",
+      "target_mode": "log1p",
+      "description": "HistGradientBoostingRegressor (squared_error) on log1p(posted_rate)",
+      "params": {
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "hgb_l2_rpm",
+      "family": "hgb",
+      "target_mode": "rate_per_mile",
+      "description": "HistGradientBoostingRegressor (squared_error) on posted_rate / distance",
+      "params": {
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "hgb_l1_raw",
+      "family": "hgb",
+      "target_mode": "raw",
+      "description": "HistGradientBoostingRegressor (absolute_error / MAE) on raw posted_rate",
+      "params": {
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "hgb_l1_log1p",
+      "family": "hgb",
+      "target_mode": "log1p",
+      "description": "HistGradientBoostingRegressor (absolute_error / MAE) on log1p(posted_rate)",
+      "params": {
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "hgb_l1_rpm",
+      "family": "hgb",
+      "target_mode": "rate_per_mile",
+      "description": "HistGradientBoostingRegressor (absolute_error / MAE) on posted_rate / distance",
+      "params": {
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 350,
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "gbr_huber_rpm",
+      "family": "gbr",
+      "target_mode": "rate_per_mile",
+      "description": "GradientBoostingRegressor (huber) on posted_rate / distance",
+      "params": {
+        "loss": "huber",
+        "alpha": 0.9,
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "min_samples_leaf": 15,
+        "subsample": 0.8,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "extra_trees_tuned_rpm",
+      "family": "extra_trees",
+      "target_mode": "rate_per_mile",
+      "description": "Tuned ExtraTreesRegressor on posted_rate / distance",
+      "params": {
+        "n_estimators": 80,
+        "max_depth": 22,
+        "min_samples_leaf": 3,
+        "max_features": 0.5,
+        "random_state": 42,
+        "n_jobs": 1
+      }
+    }
+  ],
+  "best_model": {
+    "model": "gbr_huber_rpm",
+    "target_mode": "rate_per_mile",
+    "mae_mean": 116.13367364704067,
+    "mae_std": 23.177229394376333,
+    "rmse_mean": 642.364171285636,
+    "r2_mean": 0.8232367475207021,
+    "mean_bias": -46.384322154694196
+  }
+}
