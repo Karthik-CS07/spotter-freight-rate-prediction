@@ -1,0 +1,245 @@
+{
+  "random_state": 42,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "dummy_median": {
+      "strategy": "median"
+    },
+    "ridge": {
+      "scaler": "StandardScaler",
+      "alpha": 10.0,
+      "random_state": 42
+    },
+    "random_forest": {
+      "n_estimators": 80,
+      "max_depth": 16,
+      "min_samples_leaf": 5,
+      "max_features": 0.5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "extra_trees": {
+      "n_estimators": 80,
+      "max_depth": 18,
+      "min_samples_leaf": 5,
+      "max_features": 0.5,
+      "random_state": 42,
+      "n_jobs": 1
+    }
+  },
+  "experiments": [
+    {
+      "name": "exp_a_default",
+      "description": "Default Phase 3: abs(weight), market_index included, quote_signal excluded",
+      "handle_negative_weights": "abs",
+      "include_quote_signal": false,
+      "exclude_market_index": false
+    },
+    {
+      "name": "exp_b_no_market_index",
+      "description": "Market index excluded: drops market_index, market_index_was_missing, market_index_x_log_distance",
+      "handle_negative_weights": "abs",
+      "include_quote_signal": false,
+      "exclude_market_index": true
+    },
+    {
+      "name": "exp_c_signed_weights",
+      "description": "Signed negative weights preserved (handle_negative_weights='keep')",
+      "handle_negative_weights": "keep",
+      "include_quote_signal": false,
+      "exclude_market_index": false
+    },
+    {
+      "name": "exp_d_with_quote_signal",
+      "description": "Ablation: include_quote_signal=True (check cross-fold stability)",
+      "handle_negative_weights": "abs",
+      "include_quote_signal": true,
+      "exclude_market_index": false
+    }
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "name": "fold_1_jun",
+      "train_start": "2025-01-01",
+      "train_end": "2025-05-31",
+      "val_start": "2025-06-01",
+      "val_end": "2025-06-30",
+      "train_rows": 24023,
+      "val_rows": 4783
+    },
+    {
+      "fold": 2,
+      "name": "fold_2_jul",
+      "train_start": "2025-01-01",
+      "train_end": "2025-06-30",
+      "val_start": "2025-07-01",
+      "val_end": "2025-07-31",
+      "train_rows": 28806,
+      "val_rows": 4912
+    },
+    {
+      "fold": 3,
+      "name": "fold_3_aug",
+      "train_start": "2025-01-01",
+      "train_end": "2025-07-31",
+      "val_start": "2025-08-01",
+      "val_end": "2025-08-31",
+      "train_rows": 33718,
+      "val_rows": 4759
+    },
+    {
+      "fold": 4,
+      "name": "fold_4_sep",
+      "train_start": "2025-01-01",
+      "train_end": "2025-08-31",
+      "val_start": "2025-09-01",
+      "val_end": "2025-09-30",
+      "train_rows": 38477,
+      "val_rows": 4670
+    }
+  ],
+  "reserved_holdout": {
+    "start": "2025-10-01",
+    "end": "2025-10-31",
+    "note": "Kept completely untouched for final chronological holdout evaluation in Phase 5."
+  },
+  "fold_preprocessing_audit": {
+    "exp_a_default": [
+      {
+        "fold": "fold_1_jun",
+        "feature_count": 51,
+        "weight_median_learned": 31478.5,
+        "market_index_median_learned": 1.08562,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_2_jul",
+        "feature_count": 51,
+        "weight_median_learned": 31477.0,
+        "market_index_median_learned": 1.14398,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_3_aug",
+        "feature_count": 51,
+        "weight_median_learned": 31511.0,
+        "market_index_median_learned": 1.16071,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_4_sep",
+        "feature_count": 51,
+        "weight_median_learned": 31472.5,
+        "market_index_median_learned": 1.12,
+        "known_city_coords_learned": 64
+      }
+    ],
+    "exp_b_no_market_index": [
+      {
+        "fold": "fold_1_jun",
+        "feature_count": 48,
+        "weight_median_learned": 31478.5,
+        "market_index_median_learned": 1.08562,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_2_jul",
+        "feature_count": 48,
+        "weight_median_learned": 31477.0,
+        "market_index_median_learned": 1.14398,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_3_aug",
+        "feature_count": 48,
+        "weight_median_learned": 31511.0,
+        "market_index_median_learned": 1.16071,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_4_sep",
+        "feature_count": 48,
+        "weight_median_learned": 31472.5,
+        "market_index_median_learned": 1.12,
+        "known_city_coords_learned": 64
+      }
+    ],
+    "exp_c_signed_weights": [
+      {
+        "fold": "fold_1_jun",
+        "feature_count": 51,
+        "weight_median_learned": 31400.0,
+        "market_index_median_learned": 1.08562,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_2_jul",
+        "feature_count": 51,
+        "weight_median_learned": 31400.0,
+        "market_index_median_learned": 1.14398,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_3_aug",
+        "feature_count": 51,
+        "weight_median_learned": 31438.0,
+        "market_index_median_learned": 1.16071,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_4_sep",
+        "feature_count": 51,
+        "weight_median_learned": 31405.0,
+        "market_index_median_learned": 1.12,
+        "known_city_coords_learned": 64
+      }
+    ],
+    "exp_d_with_quote_signal": [
+      {
+        "fold": "fold_1_jun",
+        "feature_count": 53,
+        "weight_median_learned": 31478.5,
+        "market_index_median_learned": 1.08562,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_2_jul",
+        "feature_count": 53,
+        "weight_median_learned": 31477.0,
+        "market_index_median_learned": 1.14398,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_3_aug",
+        "feature_count": 53,
+        "weight_median_learned": 31511.0,
+        "market_index_median_learned": 1.16071,
+        "known_city_coords_learned": 64
+      },
+      {
+        "fold": "fold_4_sep",
+        "feature_count": 53,
+        "weight_median_learned": 31472.5,
+        "market_index_median_learned": 1.12,
+        "known_city_coords_learned": 64
+      }
+    ]
+  },
+  "best_leakage_safe_baseline": {
+    "experiment": "exp_a_default",
+    "model": "extra_trees",
+    "mae_mean": 160.55303579667105,
+    "mae_std": 29.75168315874662,
+    "rmse_mean": 657.4932478024883,
+    "rmse_std": 42.61424097992214,
+    "r2_mean": 0.8146006280580749,
+    "r2_std": 0.015053897212239764
+  }
+}

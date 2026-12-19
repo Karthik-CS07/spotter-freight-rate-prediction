@@ -1,0 +1,184 @@
+{
+  "best_experiment": "exp_a_default",
+  "best_model": "extra_trees",
+  "overall_mean_bias": 16.87,
+  "overall_median_bias": 22.79,
+  "pct_underpredicted": 37.76,
+  "pct_overpredicted": 62.24,
+  "p90_abs_error": 278.35,
+  "p95_abs_error": 422.05,
+  "p99_abs_error": 1536.41,
+  "max_abs_error": 19397.07,
+  "by_rate_bin": [
+    {
+      "rate_bin": "$0-1k",
+      "count": 3028,
+      "mae": 71.31,
+      "rmse": 290.13,
+      "mean_bias_pred_minus_true": 56.89,
+      "pct_underpredicted": 35.27
+    },
+    {
+      "rate_bin": "$1k-2k",
+      "count": 6151,
+      "mae": 73.19,
+      "rmse": 212.75,
+      "mean_bias_pred_minus_true": 38.09,
+      "pct_underpredicted": 38.17
+    },
+    {
+      "rate_bin": "$2k-3k",
+      "count": 4142,
+      "mae": 110.41,
+      "rmse": 173.07,
+      "mean_bias_pred_minus_true": 59.0,
+      "pct_underpredicted": 35.06
+    },
+    {
+      "rate_bin": "$3k-4.5k",
+      "count": 4014,
+      "mae": 197.43,
+      "rmse": 316.96,
+      "mean_bias_pred_minus_true": 95.01,
+      "pct_underpredicted": 35.0
+    },
+    {
+      "rate_bin": "$4.5k-6.5k",
+      "count": 1668,
+      "mae": 274.5,
+      "rmse": 550.15,
+      "mean_bias_pred_minus_true": -3.54,
+      "pct_underpredicted": 50.0
+    },
+    {
+      "rate_bin": ">$6.5k",
+      "count": 121,
+      "mae": 5828.91,
+      "rmse": 7460.74,
+      "mean_bias_pred_minus_true": -5816.04,
+      "pct_underpredicted": 95.04
+    }
+  ],
+  "top_10_largest_errors": [
+    {
+      "fold": "fold_3_aug",
+      "load_id": "TR-037765",
+      "date": "2025-08-27",
+      "pickup": "Phoenix",
+      "delivery": "Syracuse",
+      "equipment": "Dry Van",
+      "distance": 2810.9,
+      "y_true": 24294.98,
+      "y_pred": 4897.91,
+      "error": -19397.07
+    },
+    {
+      "fold": "fold_1_jun",
+      "load_id": "TR-026236",
+      "date": "2025-06-15",
+      "pickup": "Charleston",
+      "delivery": "Phoenix",
+      "equipment": "Dry Van",
+      "distance": 2552.5,
+      "y_true": 23580.42,
+      "y_pred": 4561.18,
+      "error": -19019.24
+    },
+    {
+      "fold": "fold_1_jun",
+      "load_id": "TR-028220",
+      "date": "2025-06-27",
+      "pickup": "Tucson",
+      "delivery": "Raleigh",
+      "equipment": "Dry Van",
+      "distance": 2423.3,
+      "y_true": 22755.66,
+      "y_pred": 4546.46,
+      "error": -18209.2
+    },
+    {
+      "fold": "fold_4_sep",
+      "load_id": "TR-040097",
+      "date": "2025-09-11",
+      "pickup": "Baltimore",
+      "delivery": "Oklahoma City",
+      "equipment": "Reefer",
+      "distance": 1760.3,
+      "y_true": 20132.37,
+      "y_pred": 3828.95,
+      "error": -16303.42
+    },
+    {
+      "fold": "fold_2_jul",
+      "load_id": "TR-031260",
+      "date": "2025-07-16",
+      "pickup": "Oklahoma City",
+      "delivery": "Baltimore",
+      "equipment": "Reefer",
+      "distance": 1747.7,
+      "y_true": 19042.39,
+      "y_pred": 4008.17,
+      "error": -15034.22
+    },
+    {
+      "fold": "fold_4_sep",
+      "load_id": "TR-040172",
+      "date": "2025-09-11",
+      "pickup": "Montgomery",
+      "delivery": "Fresno",
+      "equipment": "Dry Van",
+      "distance": 2283.4,
+      "y_true": 20361.89,
+      "y_pred": 5406.73,
+      "error": -14955.16
+    },
+    {
+      "fold": "fold_3_aug",
+      "load_id": "TR-034584",
+      "date": "2025-08-06",
+      "pickup": "Atlanta",
+      "delivery": "Fresno",
+      "equipment": "Dry Van",
+      "distance": 2242.0,
+      "y_true": 18972.15,
+      "y_pred": 4230.32,
+      "error": -14741.83
+    },
+    {
+      "fold": "fold_3_aug",
+      "load_id": "TR-035469",
+      "date": "2025-08-12",
+      "pickup": "Lexington",
+      "delivery": "Fresno",
+      "equipment": "Dry Van",
+      "distance": 2305.9,
+      "y_true": 17742.34,
+      "y_pred": 4363.65,
+      "error": -13378.69
+    },
+    {
+      "fold": "fold_2_jul",
+      "load_id": "TR-033075",
+      "date": "2025-07-27",
+      "pickup": "Mobile",
+      "delivery": "Phoenix",
+      "equipment": "Reefer",
+      "distance": 1880.0,
+      "y_true": 17333.65,
+      "y_pred": 4155.29,
+      "error": -13178.36
+    },
+    {
+      "fold": "fold_2_jul",
+      "load_id": "TR-032353",
+      "date": "2025-07-23",
+      "pickup": "Phoenix",
+      "delivery": "Nashville",
+      "equipment": "Dry Van",
+      "distance": 1998.0,
+      "y_true": 16951.43,
+      "y_pred": 4150.25,
+      "error": -12801.18
+    }
+  ]
+}
