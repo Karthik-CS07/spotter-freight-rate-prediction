@@ -33,8 +33,7 @@ desktop.ini
 secrets.*
 
 # Generated artifacts & scorer outputs
-scorer_results/*
-!scorer_results/.gitkeep
+
 outputs/*
 !outputs/.gitkeep
 *.png
